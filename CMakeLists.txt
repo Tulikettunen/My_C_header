@@ -3,14 +3,17 @@ project(My_C_header)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(My_C_header
-        My_C_header.h
+
+
+add_library(My_C_header
 		My_C_header.c
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE
-    Own_headers
+target_include_directories(My_C_header PUBLIC ${CMAKE_CURRENT_LIST_DIR}/My_C_header
+    #Own_headers
  #"C:\\Users\\tuuli\\CLionProjects\\Own_headers"
-        "C:/Users/tuuli/CLionProjects/Own_headers"
-	"C:/Users/tuuli/CLionProjects/My_C_header"
+        #"C:/Users/tuuli/CLionProjects/Own_headers"
+	    #"C:/Users/tuuli/CLionProjects/My_C_header"
 )
+
+target_link_libraries(My_C_header)
